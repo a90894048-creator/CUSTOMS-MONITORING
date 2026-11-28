@@ -1,7 +1,13 @@
+require('dotenv').config();
 const https = require('https');
 const xml2js = require('xml2js');
 
-const API_KEY = 'n240w235n190z202f080q050e0';
+// 서버(roller.js)와 같은 .env 의 CUSTOMS_API_KEY 를 쓴다. 키를 코드에 직접 넣지 말 것.
+const API_KEY = process.env.CUSTOMS_API_KEY;
+if (!API_KEY) {
+  console.error('CUSTOMS_API_KEY 가 없습니다. .env 파일에 CUSTOMS_API_KEY=... 를 넣고 다시 실행하세요.');
+  process.exit(1);
+}
 const BL = process.argv[2] || 'HGS26060769';
 const YEAR = process.argv[3] || '2026';
 
